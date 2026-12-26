@@ -83,8 +83,10 @@ export NOVOMCP_API_KEY=nmcp_xxx   # request at https://api.novomcp.com
 # 3.5 (BOILED-Egg, 20), 3.6 (prior art, 20). ~25 min.
 python3 scripts/faves_v4_validation.py
 # Produces: faves_v4_validation_report_<timestamp>.json
-# Expected: 362/362 passing (post-fix). 341/342 if you somehow hit a pre-fix server.
+# Expected: 342/342 passing (post-fix). 341/342 if you somehow hit a pre-fix server.
 ```
+
+The full result, 362/362, spans five tests: the 342 checks this script runs (102 + 200 + 20 + 20) plus the 20 compounds in the separate [cross-path consistency](#cross-path-consistency) test.
 
 ### Reproducing the reports
 
