@@ -36,7 +36,7 @@ except ImportError:
 # Config
 # ---------------------------------------------------------------------------
 
-API_KEY = os.environ.get("NOVOMCP_API_KEY", "nmcp_xOmzKK58E9hmOFG6na8VkWQNiu6bDvSI")
+API_KEY = os.environ.get("NOVOMCP_API_KEY")
 BASE_URL = "https://api.novomcp.com"
 TOOLS_URL = f"{BASE_URL}/mcp/tools"
 TIMEOUT = 120  # seconds per call
@@ -477,7 +477,6 @@ def main():
     print("FAVES V4 Validation Protocol (NMCP-FAVES-VAL-001)")
     print(f"Date: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}")
     print(f"Target: {BASE_URL}")
-    print(f"API Key: {API_KEY[:8]}...{API_KEY[-4:]}")
     print("=" * 60)
 
     results = []
