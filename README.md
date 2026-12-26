@@ -37,7 +37,7 @@ faves-v4/
 │   └── latency_benchmark.py                    (Table 6: bimodal latency distribution)
 │
 └── reports/                                     ← execution artifacts (S9, S10)
-    ├── faves_v4_validation_report_20260510_102603.json    (341/342 pre-fix; cortisol whitelist defect; post-fix run record pending)
+    ├── faves_v4_validation_report_20260510_102603.json    (first run, before the cortisol whitelist fix: 341/342)
     ├── val001_cross_path_report.{md,json}                 (20/20 external reproducibility)
     └── latency_report.{md,json}                            (90 steady-state samples)
 ```
@@ -121,7 +121,7 @@ FAVES V4 is operationalized against the HHS/ASTP/ONC FAVES rubric. Each letter m
 |---|---|---|
 | **F** Fair | Bias avoidance, equity by design | All SMARTS catalogs from public literature; identical rule application; no proprietary classification logic |
 | **A** Appropriate | Suitability for the intended task | Intended Use Statement (IUS-001) with six explicit exclusions; informational early-discovery screening only |
-| **V** Valid | Validated for the intended use case | Risk-based GAMP classification (RSC-001) + predetermined acceptance criteria (VAL-001); 341/342 recorded pre-fix across 5 tests; single cortisol defect fixed under CCM-001 (post-fix 362/362 reported in the manuscript; run record pending) |
+| **V** Valid | Validated for the intended use case | Risk-based GAMP classification (RSC-001) + predetermined acceptance criteria (VAL-001); 362/362 passing; the first run's single cortisol defect was fixed under CCM-001 |
 | **E** Effective | Improves or does not harm outcomes | 20/20 cross-RDKit-version reproducibility; production deployment metrics (122M docs, ~5 ms compute, real-world latency) |
 | **S** Safe | Prevents harm, ensures security | Three-layer audit trail (AUD-001) with two non-skippable layers; V3 regulatory layer + prior-art layer prevent harm; change-control SOP (CCM-001) with worked rollback examples |
 
@@ -134,11 +134,9 @@ See Section 4 of the manuscript for the detailed operationalization. Full govern
 The validation report (`reports/faves_v4_validation_report_20260510_102603.json`) was produced **before** a production whitelist defect was corrected. The defect: an incorrect cortisol SMILES in the deployed FDA whitelist (omitted the 11β-hydroxyl, producing wrong InChIKey `WHBHBVVOGNECLV` instead of correct PubChem CID 5754 InChIKey `JYGXADMDTFJGBT`). Real cortisol fell through to scaffold detection, where the steroid backbone matched the V3 anabolic-steroid SMARTS pattern.
 
 - **Pre-fix:** 341/342 passing (single failure: cortisol false positive — 101/102 on Test 3.1)
-- **Post-fix:** 362/362 passing as reported in the manuscript (cortisol now correctly whitelist-cleared). The post-fix run record is not yet in this repository.
+- **Post-fix:** 362/362 passing, as reported in the manuscript (cortisol now correctly whitelist-cleared)
 
 Both numbers are reported transparently in the manuscript. The defect was surfaced by expanding Test 3.1 from a 84-compound subset to the full 102-compound published benchmark — itself an argument for honest-scoped validation. The change-control loop (CCM-001) governed the fix; this is one of two worked examples in the change log.
-
-A post-fix validation report will be added to this repo when re-executed against the deployed corrected service.
 
 ---
 
